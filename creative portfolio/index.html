@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pallavi Maggo | Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #050505;
+      color: #f5f5f5;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      z-index: -3;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(215,255,47,0.16), transparent 28%),
+        radial-gradient(circle at 82% 18%, rgba(215,255,47,0.26), transparent 30%),
+        radial-gradient(circle at 50% 90%, rgba(110,80,255,0.13), transparent 28%),
+        #050505;
+      animation: auroraMove 14s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+      opacity: 0.2;
+      mix-blend-mode: soft-light;
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 44px 7% 70px;
+      position: relative;
+    }
+
+    .page::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(circle at center, black, transparent 72%);
+      z-index: -1;
+    }
+
+    @keyframes auroraMove {
+      0% { transform: translate3d(0,0,0) scale(1); filter: hue-rotate(0deg); }
+      100% { transform: translate3d(-3%, 2%, 0) scale(1.08); filter: hue-rotate(10deg); }
+    }
+
+    @keyframes revealUp {
+      from { opacity: 0; transform: translateY(44px) scale(0.98); filter: blur(10px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    @keyframes revealLeft {
+      from { opacity: 0; transform: translateX(-55px); filter: blur(8px); }
+      to { opacity: 1; transform: translateX(0); filter: blur(0); }
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0) rotate(var(--rotate)); }
+      50% { transform: translateY(-20px) rotate(var(--rotate)); }
+    }
+
+    @keyframes borderSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 28px rgba(215,255,47,0.16), 0 0 90px rgba(215,255,47,0.05); }
+      50% { box-shadow: 0 0 55px rgba(215,255,47,0.32), 0 0 140px rgba(215,255,47,0.12); }
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 54px;
+      position: relative;
+      z-index: 5;
+      animation: revealUp 0.9s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .logo {
+      color: #d7ff2f;
+      letter-spacing: 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      padding: 12px 16px;
+      border: 1px solid rgba(215,255,47,0.18);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.035);
+      backdrop-filter: blur(18px);
+    }
+
+    nav a {
+      color: #d7d7d7;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 13px;
+      transition: 0.35s ease;
+    }
+
+    nav a:first-child { margin-left: 0; }
+
+    nav a:hover {
+      color: #ecff79;
+      text-shadow: 0 0 18px rgba(215,255,47,0.38);
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 70px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      padding-bottom: 110px;
+    }
+
+    .hero > div:first-child {
+      animation: revealLeft 1s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .eyebrow {
+      color: #d7ff2f;
+      text-transform: uppercase;
+      letter-spacing: 6px;
+      font-size: 12px;
+      margin-bottom: 20px;
+      opacity: 0.92;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(118px, 16vw, 255px);
+      line-height: 0.78;
+      letter-spacing: 4px;
+      text-shadow: 0 0 40px rgba(255,255,255,0.08);
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #ffffff, #f2ff9b, #d7ff2f, #ffffff);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+
+    .role {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-top: 28px;
+      color: #d7ff2f;
+      font-size: 22px;
+      font-weight: 600;
+      animation: revealUp 1s 0.12s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .education {
+      margin-top: 13px;
+      color: #bdbdbd;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      animation: revealUp 1s 0.2s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .line {
+      width: 170px;
+      height: 3px;
+      background: linear-gradient(90deg, #d7ff2f, transparent);
+      margin: 30px 0;
+    }
+
+    .intro {
+      max-width: 610px;
+      color: #dedede;
+      font-size: 18px;
+      line-height: 1.82;
+      padding: 27px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.025));
+      border: 1px solid rgba(255,255,255,0.09);
+      backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 25px 90px rgba(0,0,0,0.28);
+      animation: revealUp 1s 0.28s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .buttons {
+      margin-top: 35px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      animation: revealUp 1s 0.36s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      padding: 14px 25px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.45s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.34), transparent);
+      transform: translateX(-120%) skewX(-18deg);
+      transition: 0.6s ease;
+    }
+
+    .btn:hover::after { transform: translateX(120%) skewX(-18deg); }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #ecff79, #d7ff2f);
+      color: #111;
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+
+    .btn.secondary {
+      border: 1px solid rgba(215,255,47,0.55);
+      color: #d7ff2f;
+      background: rgba(255,255,255,0.035);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .mockup-area {
+      perspective: 1600px;
+      position: relative;
+      height: 560px;
+      animation: revealUp 1.05s 0.15s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .work-card {
+      position: absolute;
+      width: 315px;
+      min-height: 355px;
+      padding: 30px;
+      border: 1px solid rgba(215,255,47,0.38);
+      background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.035));
+      backdrop-filter: blur(20px);
+      border-radius: 28px;
+      box-shadow: 0 34px 110px rgba(0,0,0,0.45);
+      transition: 0.55s cubic-bezier(.2,.8,.2,1);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .work-card::before, .skill-card::before, .project-card::before, .contact-card::before, .certificate::before, .metric::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(120deg, transparent, rgba(248,224,194,0.8), transparent, rgba(255,255,255,0.18));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: 0.45s ease;
+    }
+
+    .work-card:hover::before, .skill-card:hover::before, .project-card:hover::before, .contact-card:hover::before, .certificate:hover::before, .metric:hover::before {
+      opacity: 1;
+    }
+
+    .work-card::after, .skill-card::after, .project-card::after, .contact-card::after, .certificate::after, .metric::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+      transform: skewX(-20deg);
+      animation: shineMove 6.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shineMove {
+      0%, 15% { left: -80%; }
+      45%, 100% { left: 130%; }
+    }
+
+    .work-card:hover {
+      transform: translateY(-24px) rotateX(7deg) rotateY(-8deg) scale(1.04) rotate(var(--rotate));
+      border-color: rgba(255,255,255,0.45);
+      box-shadow: 0 45px 150px rgba(215,255,47,0.18);
+    }
+
+    .work-card h3 {
+      font-size: 30px;
+      margin-bottom: 18px;
+      color: #e6ff55;
+    }
+
+    .work-card p {
+      color: #e4e4e4;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .card-1 {
+      --rotate: -6deg;
+      top: 6px;
+      left: 20px;
+      animation: floatCard 5.7s ease-in-out infinite;
+    }
+
+    .card-2 {
+      --rotate: 7deg;
+      top: 88px;
+      right: 0;
+      background: linear-gradient(145deg, rgba(215,255,47,0.18), rgba(255,255,255,0.04));
+      animation: floatCard 6.4s ease-in-out infinite;
+    }
+
+    .card-3 {
+      --rotate: 2deg;
+      bottom: 0;
+      left: 155px;
+      animation: floatCard 5.9s ease-in-out infinite;
+    }
+
+    section {
+      position: relative;
+      z-index: 2;
+      padding: 125px 0;
+      scroll-margin-top: 40px;
+      animation: revealUp 0.95s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    #skills {
+      padding-top: 170px;
+      clear: both;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(56px, 8vw, 105px);
+      line-height: 0.9;
+      letter-spacing: 3px;
+      margin-bottom: 50px;
+    }
+
+    .section-title span {
+      color: #d7ff2f;
+      background: linear-gradient(90deg, #d7ff2f, #ffffff, #d7ff2f);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 7s linear infinite;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .skill-card, .project-card, .contact-card, .certificate, .metric {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(215,255,47,0.22);
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.075), rgba(255,255,255,0.028));
+      backdrop-filter: blur(20px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 25px 100px rgba(0,0,0,0.22);
+      transition: transform 0.55s cubic-bezier(.2,.8,.2,1), border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .skill-card, .project-card {
+      padding: 32px;
+      min-height: 100%;
+    }
+
+    .skill-card:hover, .project-card:hover, .metric:hover, .certificate:hover {
+      transform: translateY(-12px) scale(1.015);
+      border-color: rgba(215,255,47,0.58);
+      background: linear-gradient(145deg, rgba(255,255,255,0.105), rgba(215,255,47,0.05));
+      box-shadow: 0 35px 120px rgba(215,255,47,0.11);
+    }
+
+    .skill-card h3, .project-card h3 {
+      color: #e6ff55;
+      margin-bottom: 18px;
+      font-size: 23px;
+    }
+
+    ul { list-style: none; }
+
+    li {
+      color: #e2e2e2;
+      margin-bottom: 12px;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    li::before {
+      content: "✦";
+      color: #d7ff2f;
+      margin-right: 10px;
+      font-size: 11px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .project-card { min-height: 285px; }
+
+    .project-card p {
+      color: #ddd;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(215,255,47,0.13);
+      color: #d7ff2f;
+      font-size: 12px;
+      border: 1px solid rgba(215,255,47,0.16);
+    }
+
+    .certificate {
+      margin-top: 36px;
+      padding: 28px;
+      max-width: 620px;
+      background: linear-gradient(135deg, rgba(215,255,47,0.1), rgba(255,255,255,0.035));
+    }
+
+    .certificate strong {
+      color: #e6ff55;
+      font-size: 21px;
+    }
+
+    .certificate p { margin-top: 7px; color: #ddd; }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 34px;
+    }
+
+    .metric { padding: 28px; }
+
+    .metric h4 {
+      color: #e6ff55;
+      font-size: 38px;
+      margin-bottom: 8px;
+    }
+
+    .metric p {
+      color: #dcdcdc;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .contact-card {
+      max-width: 1120px;
+      padding: 38px;
+    }
+
+    .contact-card p {
+      margin-bottom: 16px;
+      color: #e0e0e0;
+      font-size: 17px;
+      line-height: 1.85;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin-top: 80px;
+      text-align: center;
+      color: #999;
+      padding: 32px 0 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 1100px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-bottom: 80px;
+      }
+
+      .mockup-area {
+        max-width: 690px;
+        margin: 0 auto;
+      }
+
+      .grid, .projects {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page { padding: 32px 6% 60px; }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      nav {
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      nav a { margin-left: 18px; }
+      nav a:first-child { margin-left: 0; }
+
+      .hero h1 { font-size: 94px; }
+      .role { font-size: 16px; letter-spacing: 2px; }
+      .intro { font-size: 15px; padding: 22px; }
+
+      .mockup-area {
+        height: auto;
+        display: grid;
+        gap: 18px;
+      }
+
+      .work-card {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        min-height: auto;
+        transform: none !important;
+        animation: revealUp 0.9s cubic-bezier(.2,.8,.2,1) both;
+      }
+
+      .grid, .projects, .metric-row {
+        grid-template-columns: 1fr;
+      }
+
+      section, #skills { padding: 90px 0; }
+      .section-title { margin-bottom: 34px; }
+    }
+  
+    .cursor-glow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(215,255,47,0.18), transparent 62%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      mix-blend-mode: screen;
+      transition: 0.08s linear;
+    }
+
+    .split {
+      color: #fff;
+      -webkit-text-fill-color: #fff;
+    }
+
+    .marquee-wrap {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      overflow: hidden;
+      border-top: 1px solid rgba(215,255,47,0.2);
+      border-bottom: 1px solid rgba(215,255,47,0.2);
+      padding: 20px 0;
+      margin-top: -40px;
+      background: rgba(255,255,255,0.025);
+      backdrop-filter: blur(16px);
+      transform: rotate(-1.2deg) scale(1.04);
+    }
+
+    .marquee {
+      display: flex;
+      width: max-content;
+      gap: 46px;
+      animation: marqueeMove 24s linear infinite;
+    }
+
+    .marquee span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(32px, 5vw, 76px);
+      letter-spacing: 3px;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(215,255,47,0.72);
+      white-space: nowrap;
+    }
+
+    @keyframes marqueeMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .statement-section {
+      padding: 135px 0 75px;
+    }
+
+    .big-statement {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 9vw, 128px);
+      line-height: 0.92;
+      max-width: 1180px;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #fff, #d7ff2f, #6d6d6d);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 8s linear infinite;
+    }
+
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(55px) scale(0.98);
+      filter: blur(12px);
+      transition: opacity 0.9s cubic-bezier(.2,.8,.2,1), transform 0.9s cubic-bezier(.2,.8,.2,1), filter 0.9s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .reveal-item.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .hero::after {
+      content: "PALLAVI MAGGO";
+      position: absolute;
+      right: -8%;
+      bottom: 4%;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(90px, 15vw, 240px);
+      color: rgba(255,255,255,0.025);
+      letter-spacing: 8px;
+      z-index: -1;
+      animation: ghostFloat 8s ease-in-out infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes ghostFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-22px); }
+    }
+
+    .work-card h3::after, .skill-card h3::after, .project-card h3::after {
+      content: "";
+      display: block;
+      width: 44px;
+      height: 2px;
+      background: #d7ff2f;
+      margin-top: 12px;
+      transform: scaleX(0.45);
+      transform-origin: left;
+      transition: 0.35s ease;
+    }
+
+    .work-card:hover h3::after, .skill-card:hover h3::after, .project-card:hover h3::after {
+      transform: scaleX(1.2);
+    }
+
+    @media (max-width: 760px) {
+      .cursor-glow { display: none; }
+      .marquee-wrap { margin-top: 0; transform: rotate(-1deg) scale(1.08); }
+      .statement-section { padding: 90px 0 35px; }
+    }
+  
+    .showcase-section {
+      position: relative;
+    }
+
+    .showcase-intro {
+      max-width: 900px;
+      margin-bottom: 55px;
+    }
+
+    .showcase-text {
+      color: #d7d7d7;
+      line-height: 1.9;
+      font-size: 18px;
+      max-width: 760px;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      margin-top: 50px;
+    }
+
+    .showcase-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      min-height: 380px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 30px 120px rgba(0,0,0,0.35);
+      transform-style: preserve-3d;
+      transition: 0.6s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .showcase-item.large {
+      grid-row: span 2;
+      min-height: 920px;
+    }
+
+    .showcase-item.large img {
+      object-fit: contain;
+      object-position: center top;
+      background: #050505;
+      padding: 24px;
+    }
+
+    .showcase-item.large::after {
+      background: linear-gradient(to top, rgba(0,0,0,0.78), rgba(0,0,0,0.08));
+    }
+
+    .showcase-item.vertical {
+      min-height: 790px;
+    }
+
+    .showcase-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.8s ease;
+      filter: brightness(0.82);
+    }
+
+    .showcase-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.82), rgba(0,0,0,0.15));
+    }
+
+    .overlay {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      z-index: 2;
+      padding: 36px;
+      transform: translateY(10px);
+      transition: 0.5s ease;
+    }
+
+    .overlay h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .overlay p {
+      color: #ddd;
+      line-height: 1.7;
+      font-size: 15px;
+      max-width: 420px;
+    }
+
+    .showcase-item:hover {
+      transform: translateY(-14px) scale(1.01) rotateX(3deg) rotateY(-4deg);
+      box-shadow: 0 50px 160px rgba(215,255,47,0.12);
+    }
+
+    .showcase-item:hover img {
+      transform: scale(1.03);
+      filter: brightness(1);
+    }
+
+    .showcase-item:hover .overlay {
+      transform: translateY(-6px);
+    }
+
+    @media (max-width: 950px) {
+      .showcase-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .showcase-item.large,
+      .showcase-item.vertical {
+        min-height: 520px;
+      }
+    }
+  
+    .hero h1 {
+      text-transform: uppercase;
+      mix-blend-mode: screen;
+    }
+
+    .hero h1 .split {
+      color: #f7f7f0;
+      -webkit-text-fill-color: #f7f7f0;
+    }
+
+    .page::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(transparent 0%, rgba(215,255,47,0.035) 50%, transparent 100%);
+      background-size: 100% 8px;
+      opacity: 0.3;
+      z-index: 0;
+      animation: scanlines 9s linear infinite;
+    }
+
+    @keyframes scanlines {
+      from { background-position: 0 0; }
+      to { background-position: 0 100px; }
+    }
+
+    .showcase-item img {
+      mix-blend-mode: luminosity;
+    }
+
+    .showcase-item:hover img {
+      mix-blend-mode: normal;
+    }
+
+    .badge, .btn.primary {
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  
+    .capability-row .metric h4 {
+      font-size: 28px;
+      line-height: 1.1;
+    }
+
+    .magnetic-zone {
+      position: fixed;
+      inset: auto 24px 24px auto;
+      z-index: 20;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1px solid rgba(215,255,47,0.45);
+      display: grid;
+      place-items: center;
+      color: #d7ff2f;
+      background: rgba(5,5,5,0.48);
+      backdrop-filter: blur(16px);
+      animation: orbitPulse 2.8s ease-in-out infinite;
+    }
+
+    .magnetic-zone::before {
+      content: "↗";
+      font-size: 24px;
+    }
+
+    @keyframes orbitPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(215,255,47,0); }
+      50% { transform: scale(1.08); box-shadow: 0 0 38px rgba(215,255,47,0.22); }
+    }
+
+    .hero::before {
+      content: "STRATEGY / DESIGN / CULTURE / AI";
+      position: absolute;
+      left: -5%;
+      top: 18%;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      color: rgba(215,255,47,0.26);
+      letter-spacing: 5px;
+      font-size: 11px;
+      animation: sideTextMove 6s ease-in-out infinite;
+    }
+
+    @keyframes sideTextMove {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(24px); }
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 0;
+      height: 4px;
+      margin-top: 18px;
+      background: #d7ff2f;
+      animation: titleLine 1.4s cubic-bezier(.2,.8,.2,1) forwards;
+    }
+
+    @keyframes titleLine {
+      to { width: 130px; }
+    }
+
+    .metric {
+      isolation: isolate;
+    }
+
+    .metric:hover h4, .skill-card:hover h3, .project-card:hover h3 {
+      text-shadow: 0 0 22px rgba(215,255,47,0.34);
+    }
+
+    .showcase-item::before {
+      content: "VIEW CASE";
+      position: absolute;
+      right: 28px;
+      top: 28px;
+      z-index: 4;
+      color: #050505;
+      background: #d7ff2f;
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: 0.4s ease;
+    }
+
+    .showcase-item:hover::before {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 760px) {
+      .magnetic-zone { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-glow"></div>
+  <div class="magnetic-zone"></div>
+  <main class="page">
+    <header>
+      <div class="logo">Visual Identity 2026</div>
+      <nav>
+        <a href="#skills">Skills</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="home">
+      <div>
+        <p class="eyebrow">Graphic Designer • Social Media Creative • AI Workflow Thinker</p>
+        <h1><span class="split">CHAOS</span><br><span>WITH STYLE</span></h1>
+        <p class="role">Pallavi Maggo — building bold visuals for brands that want to be noticed.</p>
+        <p class="education">B.Voc in Multimedia & Animation • MBCIE, associated with Lingaya Vidyapeeth</p>
+        <div class="line"></div>
+        <p class="intro">I design visual systems that combine strategy, storytelling, typography, and audience psychology — transforming brand ideas into scroll-stopping campaigns, product creatives, and social-first digital experiences.</p>
+        <div class="buttons">
+          <a class="btn secondary" href="#about">About Me</a>
+          <a class="btn primary" href="#work">View Work</a>
+          <a class="btn secondary" href="mailto:pallavimaggo23@gmail.com">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="mockup-area">
+        <div class="work-card card-1">
+          <h3>Branding</h3>
+          <p>Brand kits, brochures, posters, visiting cards, and presentation designs with a clean visual identity.</p>
+        </div>
+        <div class="work-card card-2">
+          <h3>Social Media</h3>
+          <p>Instagram creatives, captions, content planning, competitor research, and trend-focused strategy.</p>
+        </div>
+        <div class="work-card card-3">
+          <h3>Design</h3>
+          <p>Canva, Photoshop, Illustrator, CorelDRAW, Premiere Pro and basic HTML/CSS for creative digital work.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-wrap">
+      <div class="marquee">
+        <span>VISUAL CHAOS</span>
+        <span>BOLD TYPOGRAPHY</span>
+        <span>BRAND ENERGY</span>
+        <span>CAMPAIGN DESIGN</span>
+        <span>SOCIAL MEDIA</span>
+        <span>AI WORKFLOWS</span>
+        <span>GRAPHIC DESIGN</span>
+        <span>SOCIAL MEDIA</span>
+        <span>BRANDING</span>
+        <span>AI WORKFLOWS</span>
+      </div>
+    </div>
+
+    <section class="statement-section">
+      <p class="big-statement">I turn brand ideas into visuals that feel loud, polished, scroll-stopping, and impossible to ignore.</p>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">Skills & <span>Expertise</span></h2>
+      <div class="grid">
+        <div class="skill-card">
+          <h3>Design</h3>
+          <ul>
+            <li>Canva</li>
+            <li>Adobe Photoshop</li>
+            <li>Adobe Illustrator</li>
+            <li>CorelDRAW</li>
+            <li>Adobe Premiere Pro</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>Social Media</h3>
+          <ul>
+            <li>Content Planning</li>
+            <li>Trend Research</li>
+            <li>Instagram Management</li>
+            <li>Influencer Coordination</li>
+            <li>Content Strategy</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>Branding</h3>
+          <ul>
+            <li>Brand Kits</li>
+            <li>Brochures</li>
+            <li>Posters & Flyers</li>
+            <li>Presentation Design</li>
+            <li>Social Media Creatives</li>
+          </ul>
+        </div>
+        <div class="skill-card">
+          <h3>Other Skills</h3>
+          <ul>
+            <li>Team Management</li>
+            <li>Communication</li>
+            <li>Basic HTML/CSS</li>
+            <li>Research Skills</li>
+            <li>Time Management</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="certificate">
+        <strong>AI Career Accelerator Program</strong>
+        <p>Completed from be10x</p>
+      </div>
+    </section>
+
+    <section id="work" class="showcase-section">
+      <div class="showcase-intro">
+        <p class="eyebrow">Featured Creative Work</p>
+        <h2 class="section-title">Selected <span>Campaigns</span></h2>
+        <p class="showcase-text">Selected works across campaign design, product advertising, café branding, pet-care creatives, and experimental editorial visuals — each built with composition, hierarchy, market intent, and platform-first thinking.</p>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="showcase-item large">
+          <img src="NAUTICAL.JPG"&auto=format&fit=crop" alt="Nautical Campaign">
+          <div class="overlay">
+            <h3>Nautical Campaign</h3>
+            <p>Cinematic education campaign with bold hierarchy, dramatic lighting, and high-impact scroll appeal.</p>
+          </div>
+        </div>
+
+        <div class="showcase-item vertical">
+          <img src="CHAOS COMFORT.jpg"&auto=format&fit=crop" alt="Chaos Poster">
+          <div class="overlay">
+            <h3>Chaos Is My Comfort</h3>
+            <p>Experimental cyber-editorial poster exploring attitude, distortion, typography, and Gen Z visual culture.</p>
+          </div>
+        </div>
+
+        <div class="showcase-item">
+          <img src="MOONBEAN CAFE.png"&auto=format&fit=crop" alt="Moonbean Cafe">
+          <div class="overlay">
+            <h3>Moonbean Café</h3>
+            <p>Premium café identity with rich contrast, editorial type, warm mood, and launch-poster storytelling.</p>
+          </div>
+        </div>
+
+        <div class="showcase-item">
+          <img src="PRODUCT ADVERTISING.png"&auto=format&fit=crop" alt="Product Design">
+          <div class="overlay">
+            <h3>Product Advertising</h3>
+            <p>Product-first social creatives built with clean hierarchy, lifestyle elements, and strong commercial focus.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="metric-row capability-row">
+        <div class="metric">
+          <h4>Visual Strategy</h4>
+          <p>I approach design with hierarchy, audience psychology, composition, and campaign intent — not just decoration.</p>
+        </div>
+        <div class="metric">
+          <h4>Brand Systems</h4>
+          <p>I create consistent visual languages through typography, color direction, layouts, templates, and social-first brand assets.</p>
+        </div>
+        <div class="metric">
+          <h4>AI-Enhanced Workflow</h4>
+          <p>I use prompt engineering and AI-assisted ideation to speed up research, creative direction, content planning, and concept development.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">About <span>Me</span></h2>
+      <div class="contact-card">
+        <p>Hello, I’m <strong>Pallavi Maggo</strong>, a 2006-born multidisciplinary creative pursuing B.Voc in Multimedia & Animation from MBCIE associated with Lingaya Vidyapeeth, along with BA in Economics & Psychology under Panjab University. Both degrees are expected to be completed in 2028.</p>
+
+        <p>I completed a 5-month Graphic Design & Social Media internship at Oswal Alliance for Petsnugs, where I worked across social media creatives, product-focused layouts, campaign planning, influencer coordination, brochures, branding visuals, and digital marketing support.</p>
+
+        <p>My expertise includes Canva, Adobe Photoshop, Illustrator, CorelDRAW, PageMaker, FL Studio, Premiere Pro, brand kit development, social media management, content strategy, visual research, and AI-enhanced creative workflows. After completing an AI-focused professional course, I actively use prompt engineering for ideation, research, creative direction, and faster concept development.</p>
+
+        <p>My strength lies in blending aesthetics with marketing logic — understanding what makes a design look premium, what makes content perform, and how a brand can stay visually consistent while still feeling fresh, bold, and relevant.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Contact <span>Me</span></h2>
+      <div class="contact-card">
+        <p><strong>Email:</strong> pallavimaggo23@gmail.com</p>
+        <p><strong>Phone:</strong> 7814313115</p>
+        <p><strong>Role:</strong> Graphic Designer • Branding • Social Media</p>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Pallavi Maggo. Creative Resume.
+    </footer>
+  </main>
+  <script>
+    const glow = document.querySelector('.cursor-glow');
+    window.addEventListener('mousemove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+
+    const revealItems = document.querySelectorAll('section, .skill-card, .project-card, .metric, .certificate, .contact-card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+
+    revealItems.forEach(item => {
+      item.classList.add('reveal-item');
+      observer.observe(item);
+    });
+  </script>
+</body>
+</html>
